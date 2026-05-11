@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="K&K Studio – Thiết kế website chuyên nghiệp, tối ưu chuyển đổi doanh thu. Website bán hàng, doanh nghiệp, landing page, web theo yêu cầu.">
+  <title>K&K Studio – Thiết Kế Website Chuyên Nghiệp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    :root {
+      --accent: #00D4FF;
+    }
+    * { font-family: 'Inter', system_ui, sans-serif; }
+    .hero-bg { background: linear-gradient(135deg, #0F172A 0%, #1E2937 100%); }
+    .nav-link { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .nav-link:hover { color: #00D4FF; transform: translateY(-1px); }
+    .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .card-hover:hover { transform: translateY(-12px); box-shadow: 0 25px 50px -12px rgb(0 212 255 / 0.25); }
+    .section-header { position: relative; }
+    .section-header::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: #00D4FF;
+      border-radius: 9999px;
+    }
+    .stat-number { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white border-b shadow-sm fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <div class="flex items-center gap-x-2">
+        <div class="w-9 h-9 bg-[#00D4FF] rounded-2xl flex items-center justify-center text-white font-bold text-2xl">K</div>
+        <div>
+          <span class="text-2xl font-bold tracking-tight">K&K Studio</span>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+        <a href="#dichvu" class="nav-link">Dịch vụ</a>
+        <a href="#duan" class="nav-link">Dự án</a>
+        <a href="#gia" class="nav-link">Bảng giá</a>
+        <a href="#quytrinh" class="nav-link">Quy trình</a>
+        <a href="#testimonials" class="nav-link">Khách hàng</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </div>
+
+      <div class="flex items-center gap-x-4">
+        <a href="tel:0909858428" 
+           class="hidden sm:flex items-center gap-x-2 text-sm font-medium hover:text-[#00D4FF]">
+          <i class="fa-solid fa-phone"></i>
+          0909 858 428
+        </a>
+        <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })"
+                class="bg-[#00D4FF] hover:bg-cyan-400 text-white px-7 py-3.5 rounded-3xl font-semibold text-sm flex items-center gap-x-2 transition">
+          <i class="fa-solid fa-paper-plane"></i>
+          Tư vấn miễn phí
+        </button>
+
+        <!-- Mobile menu button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+          <i id="menu-icon" class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-6 py-6">
+      <div class="flex flex-col gap-y-6 text-sm font-medium">
+        <a href="#dichvu" onclick="toggleMobileMenu()" class="nav-link">Dịch vụ</a>
+        <a href="#duan" onclick="toggleMobileMenu()" class="nav-link">Dự án</a>
+        <a href="#gia" onclick="toggleMobileMenu()" class="nav-link">Bảng giá</a>
+        <a href="#quytrinh" onclick="toggleMobileMenu()" class="nav-link">Quy trình</a>
+        <a href="#testimonials" onclick="toggleMobileMenu()" class="nav-link">Khách hàng</a>
+        <a href="#faq" onclick="toggleMobileMenu()" class="nav-link">FAQ</a>
+        <a href="tel:0909858428" class="flex items-center gap-x-3 text-[#00D4FF]">
+          <i class="fa-solid fa-phone"></i> 0909 858 428 (Zalo)
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-bg pt-24 pb-20 text-white">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div class="pt-8">
+        <div class="inline-flex items-center gap-x-2 bg-white/10 text-white text-sm font-medium px-5 py-2 rounded-3xl mb-6">
+          <div class="w-2 h-2 bg-[#00D4FF] rounded-full animate-pulse"></div>
+          50+ dự án • 98% hài lòng
+        </div>
+        <h1 class="text-5xl md:text-6xl font-bold leading-[1.1] tracking-tighter">
+          Website đẹp không đủ.<br>
+          <span class="text-[#00D4FF]">Cần chuyển đổi ra doanh thu.</span>
+        </h1>
+        <p class="mt-6 text-xl text-slate-200 max-w-lg">
+          Tôi thiết kế & phát triển website cho doanh nghiệp, startup và thương hiệu cá nhân.<br>
+          Không chỉ đẹp — mà còn tối ưu để khách hàng ra quyết định mua hàng.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })"
+                  class="bg-white text-slate-900 hover:bg-slate-100 px-10 py-5 rounded-3xl font-semibold text-lg flex items-center gap-x-3 shadow-xl">
+            <i class="fa-solid fa-rocket"></i>
+            BẮT ĐẦU NGAY
+          </button>
+          <a href="tel:0909858428"
+             class="flex items-center gap-x-3 border-2 border-white/70 hover:border-white px-8 py-5 rounded-3xl text-lg font-medium">
+            <i class="fa-solid fa-phone"></i>
+            Gọi ngay 0909 858 428
+          </a>
+        </div>
+        <div class="mt-8 flex items-center gap-x-8 text-sm">
+          <div class="flex items-center gap-x-2">
+            <i class="fa-solid fa-check-circle text-[#00D4FF]"></i>
+            <span>Đúng hạn 100%</span>
+          </div>
+          <div class="flex items-center gap-x-2">
+            <i class="fa-solid fa-check-circle text-[#00D4FF]"></i>
+            <span>Bảo hành 60 ngày</span>
+          </div>
+          <div class="flex items-center gap-x-2">
+            <i class="fa-solid fa-check-circle text-[#00D4FF]"></i>
+            <span>Lighthouse 99+</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mockup -->
+      <div class="relative hidden md:flex justify-center">
+        <div class="absolute -inset-4 bg-gradient-to-br from-[#00D4FF]/20 to-transparent rounded-[4rem] rotate-6"></div>
+        <div class="bg-white rounded-3xl shadow-2xl p-3 w-full max-w-[420px] relative z-10">
+          <div class="bg-slate-900 rounded-2xl p-4 text-white">
+            <div class="h-8 bg-slate-800 rounded-xl flex items-center px-4 text-xs mb-4">
+              <div class="flex-1 flex gap-1">
+                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+              </div>
+              <span class="text-[#00D4FF] font-medium">yourwebsite.com</span>
+            </div>
+            <div class="bg-slate-700 h-64 rounded-2xl flex items-center justify-center text-center p-8">
+              <div class="text-center">
+                <div class="text-5xl mb-3">🚀</div>
+                <p class="font-semibold">Website của bạn sẽ hiển thị ở đây</p>
+                <p class="text-sm text-slate-400 mt-2">Tốc độ 0.8s • Chuyển đổi +340%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="py-12 bg-white border-b">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-3 md:grid-cols-6 gap-8 text-center">
+      <div>
+        <div class="text-4xl font-bold text-[#00D4FF] stat-number" data-count="50">50+</div>
+        <p class="text-sm uppercase tracking-widest mt-1">Dự án hoàn thành</p>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-[#00D4FF] stat-number" data-count="98">98%</div>
+        <p class="text-sm uppercase tracking-widest mt-1">Khách hàng hài lòng</p>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-[#00D4FF] stat-number" data-count="3">3+</div>
+        <p class="text-sm uppercase tracking-widest mt-1">Năm kinh nghiệm</p>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-[#00D4FF] stat-number" data-count="340">340%</div>
+        <p class="text-sm uppercase tracking-widest mt-1">Chuyển đổi trung bình</p>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-[#00D4FF] stat-number" data-count="08">0.8</div>
+        <p class="text-sm uppercase tracking-widest mt-1">Giây tải trang</p>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-[#00D4FF] stat-number" data-count="99">99</div>
+        <p class="text-sm uppercase tracking-widest mt-1">Điểm Lighthouse</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TẠI SAO CHỌN K&K STUDIO -->
+  <section id="why" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="px-5 py-2 bg-[#00D4FF] text-white rounded-3xl text-sm font-medium">TIÊU CHUẨN AGENCY</span>
+        <h2 class="text-4xl font-bold mt-4">Không phải freelancer bình thường</h2>
+        <p class="mt-3 text-xl text-slate-600">Mỗi dòng code, mỗi pixel đều hướng tới kết quả kinh doanh</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-3xl card-hover">
+          <i class="fa-solid fa-briefcase text-4xl text-[#00D4FF] mb-6"></i>
+          <h4 class="font-semibold text-xl">Kinh nghiệm thực chiến 3+ năm</h4>
+          <p class="mt-4 text-slate-600">Hơn 50 dự án từ startup đến doanh nghiệp vừa. Hiểu rõ thị trường Việt Nam.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl card-hover">
+          <i class="fa-solid fa-clock text-4xl text-[#00D4FF] mb-6"></i>
+          <h4 class="font-semibold text-xl">Quy trình minh bạch 100%</h4>
+          <p class="mt-4 text-slate-600">Bạn luôn biết tiến độ. Cam kết đúng hạn.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl card-hover">
+          <i class="fa-solid fa-shield-halved text-4xl text-[#00D4FF] mb-6"></i>
+          <h4 class="font-semibold text-xl">Hỗ trợ 60 ngày sau bàn giao</h4>
+          <p class="mt-4 text-slate-600">Bảo hành lỗi miễn phí + hỗ trợ kỹ thuật liên tục.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DỊCH VỤ -->
+  <section id="dichvu" class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold">Giải pháp website cho mọi giai đoạn kinh doanh</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service 1 -->
+        <div class="bg-white border border-slate-100 rounded-3xl p-8 card-hover">
+          <div class="text-[#00D4FF] text-5xl mb-6"><i class="fa-solid fa-cart-shopping"></i></div>
+          <h3 class="text-2xl font-semibold">Website bán hàng</h3>
+          <p class="mt-3 text-slate-600">Tối ưu luồng mua hàng, tích hợp thanh toán, quản lý đơn hàng. Thiết kế tăng chuyển đổi cao nhất.</p>
+          <a href="#contact" class="mt-8 inline-flex items-center text-[#00D4FF] font-medium">Tư vấn miễn phí →</a>
+        </div>
+        <!-- Service 2 -->
+        <div class="bg-white border border-slate-100 rounded-3xl p-8 card-hover">
+          <div class="text-[#00D4FF] text-5xl mb-6"><i class="fa-solid fa-building"></i></div>
+          <h3 class="text-2xl font-semibold">Website doanh nghiệp</h3>
+          <p class="mt-3 text-slate-600">Xây dựng thương hiệu chuyên nghiệp. Chuẩn SEO, UX tuyệt vời, tạo uy tín ngay từ cái nhìn đầu tiên.</p>
+          <a href="#contact" class="mt-8 inline-flex items-center text-[#00D4FF] font-medium">Tư vấn miễn phí →</a>
+        </div>
+        <!-- Service 3 -->
+        <div class="bg-white border border-slate-100 rounded-3xl p-8 card-hover">
+          <div class="text-[#00D4FF] text-5xl mb-6"><i class="fa-solid fa-rocket"></i></div>
+          <h3 class="text-2xl font-semibold">Landing page</h3>
+          <p class="mt-3 text-slate-600">Trang đích chuyển đổi cao cho campaign, ra mắt sản phẩm, thu lead. Sẵn sàng A/B test.</p>
+          <a href="#contact" class="mt-8 inline-flex items-center text-[#00D4FF] font-medium">Tư vấn miễn phí →</a>
+        </div>
+        <!-- Service 4 -->
+        <div class="bg-white border border-slate-100 rounded-3xl p-8 card-hover">
+          <div class="text-[#00D4FF] text-5xl mb-6"><i class="fa-solid fa-code"></i></div>
+          <h3 class="text-2xl font-semibold">Web theo yêu cầu</h3>
+          <p class="mt-3 text-slate-600">Dashboard, CRM, portal, web app tùy chỉnh. Biến ý tưởng thành sản phẩm scalable.</p>
+          <a href="#contact" class="mt-8 inline-flex items-center text-[#00D4FF] font-medium">Tư vấn miễn phí →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DỰ ÁN (Portfolio) -->
+  <section id="duan" class="py-20 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex justify-between items-end mb-12">
+        <h2 class="text-4xl font-bold">Dự án đã thực hiện</h2>
+        <a href="#contact" class="text-[#00D4FF] flex items-center gap-2">Xem tất cả dự án <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="group relative rounded-3xl overflow-hidden">
+          <div class="h-80 bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-6xl">🍞</div>
+          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-6 text-white">
+            <h4 class="font-semibold">Nova Bakery</h4>
+            <p class="text-sm opacity-80">Website bán hàng bánh – Tăng doanh thu 60% trong tháng đầu</p>
+          </div>
+        </div>
+        <div class="group relative rounded-3xl overflow-hidden">
+          <div class="h-80 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-6xl">🛠️</div>
+          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-6 text-white">
+            <h4 class="font-semibold">Urban Gear Store</h4>
+            <p class="text-sm opacity-80">E-commerce thời trang – Hoàn thành trước deadline 3 ngày</p>
+          </div>
+        </div>
+        <div class="group relative rounded-3xl overflow-hidden">
+          <div class="h-80 bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-6xl">📱</div>
+          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-6 text-white">
+            <h4 class="font-semibold">TechViet Landing</h4>
+            <p class="text-sm opacity-80">Landing page sản phẩm – Chuyển đổi 12% (cao gấp 3 lần)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BẢNG GIÁ -->
+  <section id="gia" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold">Gói dịch vụ phù hợp mọi nhu cầu</h2>
+        <p class="text-slate-600 mt-3">Liên hệ để nhận báo giá chính xác theo yêu cầu của bạn</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <!-- Basic -->
+        <div class="border border-slate-200 rounded-3xl p-8 flex flex-col">
+          <div class="font-medium text-slate-500">BASIC</div>
+          <div class="text-5xl font-bold mt-2">Liên hệ</div>
+          <p class="text-sm text-slate-500 mt-1">Cho cá nhân & startup mới</p>
+          <ul class="mt-8 space-y-4 flex-1">
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Thiết kế 5 trang</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Responsive mọi thiết bị</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>SEO cơ bản</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Google Analytics</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Bảo hành 30 ngày</li>
+          </ul>
+          <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" 
+                  class="mt-12 w-full py-4 border-2 border-slate-800 rounded-3xl font-semibold">Liên hệ tư vấn</button>
+        </div>
+
+        <!-- Standard (Popular) -->
+        <div class="border-2 border-[#00D4FF] rounded-3xl p-8 flex flex-col relative">
+          <div class="absolute -top-4 right-8 bg-[#00D4FF] text-white text-xs font-bold px-6 py-1 rounded-3xl">PHỔ BIẾN NHẤT</div>
+          <div class="font-medium text-[#00D4FF]">STANDARD</div>
+          <div class="text-5xl font-bold mt-2">Liên hệ</div>
+          <p class="text-sm text-slate-500 mt-1">Toàn diện cho doanh nghiệp</p>
+          <ul class="mt-8 space-y-4 flex-1">
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Thiết kế 10+ trang</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Blog + CMS</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>SEO nâng cao</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Zalo OA + Form lead</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Bảo hành 60 ngày</li>
+          </ul>
+          <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" 
+                  class="mt-12 w-full py-4 bg-[#00D4FF] text-white rounded-3xl font-semibold">Bắt đầu ngay</button>
+        </div>
+
+        <!-- Premium -->
+        <div class="border border-slate-200 rounded-3xl p-8 flex flex-col">
+          <div class="font-medium text-slate-500">PREMIUM</div>
+          <div class="text-5xl font-bold mt-2">Liên hệ</div>
+          <p class="text-sm text-slate-500 mt-1">Website bán hàng cao cấp</p>
+          <ul class="mt-8 space-y-4 flex-1">
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Không giới hạn trang</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Giỏ hàng + Thanh toán</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Quản lý đơn hàng</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Tích hợp CRM</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-500"></i>Hỗ trợ 24/7 + 90 ngày</li>
+          </ul>
+          <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" 
+                  class="mt-12 w-full py-4 border-2 border-slate-800 rounded-3xl font-semibold">Liên hệ tư vấn</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUY TRÌNH -->
+  <section id="quytrinh" class="py-20 bg-slate-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-16">Quy trình làm việc 4 bước</h2>
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto bg-[#00D4FF] text-white rounded-2xl flex items-center justify-center text-3xl font-bold">1</div>
+          <h4 class="mt-6 font-semibold">Tư vấn & Phân tích</h4>
+          <p class="mt-3 text-sm text-slate-600">Lắng nghe mục tiêu, phân tích đối thủ, lập kế hoạch chi tiết</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto bg-[#00D4FF] text-white rounded-2xl flex items-center justify-center text-3xl font-bold">2</div>
+          <h4 class="mt-6 font-semibold">Thiết kế UI/UX</h4>
+          <p class="mt-3 text-sm text-slate-600">Wireframe → Mockup Figma. Điều chỉnh đến khi bạn ưng ý 100%</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto bg-[#00D4FF] text-white rounded-2xl flex items-center justify-center text-3xl font-bold">3</div>
+          <h4 class="mt-6 font-semibold">Phát triển & Code</h4>
+          <p class="mt-3 text-sm text-slate-600">Code sạch, tối ưu tốc độ, SEO, bảo mật. Báo cáo tiến độ hàng ngày</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto bg-[#00D4FF] text-white rounded-2xl flex items-center justify-center text-3xl font-bold">4</div>
+          <h4 class="mt-6 font-semibold">Bàn giao & Hỗ trợ</h4>
+          <p class="mt-3 text-sm text-slate-600">Deploy server, đào tạo sử dụng, hỗ trợ 60 ngày sau go-live</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Khách hàng nói gì về K&K Studio</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-slate-50 p-8 rounded-3xl">
+          <div class="flex gap-x-1 text-amber-400 mb-6">★★★★★</div>
+          <p class="italic">"Website bán hàng mới tăng doanh thu 60% chỉ trong tháng đầu. Thiết kế đẹp, load cực nhanh."</p>
+          <div class="mt-8 flex items-center gap-x-4">
+            <div class="w-10 h-10 bg-amber-200 rounded-2xl"></div>
+            <div>
+              <div class="font-semibold">Minh Tuấn</div>
+              <div class="text-sm text-slate-500">CEO, Nova Bakery</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-slate-50 p-8 rounded-3xl">
+          <div class="flex gap-x-1 text-amber-400 mb-6">★★★★★</div>
+          <p class="italic">"Landing page đạt chuyển đổi 12% – cao hơn 3 lần so với trang cũ. Anh ấy hiểu business thật sự."</p>
+          <div class="mt-8 flex items-center gap-x-4">
+            <div class="w-10 h-10 bg-purple-200 rounded-2xl"></div>
+            <div>
+              <div class="font-semibold">Thanh Lan</div>
+              <div class="text-sm text-slate-500">Marketing Manager, TechViet</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-slate-50 p-8 rounded-3xl">
+          <div class="flex gap-x-1 text-amber-400 mb-6">★★★★★</div>
+          <p class="italic">"Chuyên nghiệp, báo cáo rõ ràng, xong trước deadline 3 ngày. Sẽ hợp tác tiếp tục!"</p>
+          <div class="mt-8 flex items-center gap-x-4">
+            <div class="w-10 h-10 bg-emerald-200 rounded-2xl"></div>
+            <div>
+              <div class="font-semibold">Văn Hùng</div>
+              <div class="text-sm text-slate-500">Founder, Urban Gear Store</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Câu hỏi thường gặp</h2>
+      <div class="space-y-4">
+        <details class="bg-white p-6 rounded-3xl">
+          <summary class="font-medium cursor-pointer">Thời gian hoàn thành một website là bao lâu?</summary>
+          <p class="mt-4 text-slate-600">Landing page: 7–14 ngày. Website doanh nghiệp: 3–5 tuần. Website bán hàng đầy đủ: 5–8 tuần (tùy độ phức tạp).</p>
+        </details>
+        <details class="bg-white p-6 rounded-3xl">
+          <summary class="font-medium cursor-pointer">Bạn có hỗ trợ sau khi bàn giao không?</summary>
+          <p class="mt-4 text-slate-600">Có. Bảo hành lỗi miễn phí 60 ngày (Standard & Premium). Hỗ trợ kỹ thuật liên tục qua Zalo.</p>
+        </details>
+        <details class="bg-white p-6 rounded-3xl">
+          <summary class="font-medium cursor-pointer">Chi phí thiết kế website là bao nhiêu?</summary>
+          <p class="mt-4 text-slate-600">Từ 15 triệu (Basic). Mỗi dự án được báo giá riêng sau khi tư vấn chi tiết yêu cầu.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / FORM -->
+  <section id="contact" class="py-20 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+      <div>
+        <h2 class="text-4xl font-bold">Sẵn sàng bắt đầu dự án của bạn?</h2>
+        <p class="mt-6 text-xl">Miễn phí hoàn toàn: Tư vấn, phân tích yêu cầu và báo giá sơ bộ. Phản hồi trong 2 giờ làm việc.</p>
+        <div class="mt-12 space-y-6">
+          <div class="flex gap-x-6">
+            <i class="fa-solid fa-phone text-4xl text-[#00D4FF]"></i>
+            <div>
+              <a href="tel:0909858428" class="text-3xl font-semibold hover:text-[#00D4FF]">0909 858 428</a>
+              <p class="text-slate-400">Gọi / Zalo (8h – 22h)</p>
+            </div>
+          </div>
+          <div class="flex gap-x-6">
+            <i class="fa-solid fa-envelope text-4xl text-[#00D4FF]"></i>
+            <div>
+              <a href="mailto:kevinnguyen09112005@gmail.com" class="text-xl font-medium">kevinnguyen09112005@gmail.com</a>
+              <p class="text-slate-400">Phản hồi nhanh trong 2 giờ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="contact-form" class="bg-white/10 backdrop-blur-xl p-8 md:p-12 rounded-3xl">
+        <div class="grid grid-cols-2 gap-6">
+          <div class="col-span-2 md:col-span-1">
+            <label class="block text-sm mb-2">Họ và tên</label>
+            <input type="text" class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 text-white placeholder:text-white/50 focus:outline-none focus:border-[#00D4FF]" placeholder="Nguyễn Văn A">
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <label class="block text-sm mb-2">Số điện thoại / Zalo</label>
+            <input type="tel" class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 text-white placeholder:text-white/50 focus:outline-none focus:border-[#00D4FF]" placeholder="0909 858 428">
+          </div>
+        </div>
+        <div class="mt-6">
+          <label class="block text-sm mb-2">Email</label>
+          <input type="email" class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 text-white placeholder:text-white/50 focus:outline-none focus:border-[#00D4FF]" placeholder="ban@email.com">
+        </div>
+        <div class="mt-6">
+          <label class="block text-sm mb-2">Bạn cần website loại nào?</label>
+          <textarea class="w-full bg-white/10 border border-white/30 rounded-3xl px-5 py-4 text-white h-28 placeholder:text-white/50 focus:outline-none focus:border-[#00D4FF]" placeholder="Ví dụ: Website bán bánh, landing page ra mắt sản phẩm..."></textarea>
+        </div>
+        <button type="button" onclick="submitForm()"
+                class="mt-8 w-full bg-[#00D4FF] hover:bg-cyan-400 text-slate-900 font-semibold py-5 rounded-3xl text-lg transition">
+          GỬI YÊU CẦU TƯ VẤN MIỄN PHÍ
+        </button>
+        <p class="text-center text-xs text-white/60 mt-6">Chúng tôi cam kết không spam và phản hồi nhanh nhất có thể.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="bg-[#00D4FF] py-12 text-slate-900">
+    <div class="max-w-4xl mx-auto text-center px-6">
+      <h3 class="text-3xl font-bold">Hãy để K&K Studio biến ý tưởng của bạn thành website kiếm tiền thực sự</h3>
+      <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" 
+              class="mt-8 bg-slate-900 text-white px-12 py-5 rounded-3xl text-xl font-semibold flex items-center gap-x-3 mx-auto hover:scale-105 transition">
+        Nhận báo giá ngay • Miễn phí
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-16">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-x-2 text-white mb-6">
+          <div class="w-9 h-9 bg-[#00D4FF] rounded-2xl flex items-center justify-center text-2xl font-bold">K</div>
+          <span class="text-3xl font-bold">K&K Studio</span>
+        </div>
+        <p class="text-sm">Thiết kế website chuyên nghiệp – Tối ưu chuyển đổi doanh thu</p>
+      </div>
+      <div>
+        <div class="font-medium text-white mb-4">Liên hệ nhanh</div>
+        <a href="tel:0909858428" class="block hover:text-white">📞 0909 858 428</a>
+        <a href="mailto:kevinnguyen09112005@gmail.com" class="block hover:text-white">✉️ kevinnguyen09112005@gmail.com</a>
+      </div>
+      <div>
+        <div class="font-medium text-white mb-4">Dịch vụ</div>
+        <p class="text-sm">Website bán hàng<br>Website doanh nghiệp<br>Landing page<br>Web app tùy chỉnh</p>
+      </div>
+      <div class="text-xs">
+        © 2026 K&K Studio • All Rights Reserved<br>
+        Đã redesign hoàn toàn theo yêu cầu của bạn
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tailwind script already loaded
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu')
+      const icon = document.getElementById('menu-icon')
+      menu.classList.toggle('hidden')
+      icon.classList.toggle('fa-bars')
+      icon.classList.toggle('fa-xmark')
+    }
+
+    // Animate stats
+    function animateStats() {
+      const stats = document.querySelectorAll('.stat-number')
+      stats.forEach(stat => {
+        const target = parseFloat(stat.getAttribute('data-count'))
+        let count = 0
+        const increment = target / 60
+        const timer = setInterval(() => {
+          count += increment
+          if (count >= target) {
+            count = target
+            clearInterval(timer)
+          }
+          if (Number.isInteger(target)) {
+            stat.textContent = Math.floor(count) + (target === 50 || target === 3 ? '+' : '')
+          } else {
+            stat.textContent = count.toFixed(1)
+          }
+        }, 30)
+      })
+    }
+
+    // Fake form submit
+    function submitForm() {
+      const form = document.getElementById('contact-form')
+      form.innerHTML = `
+        <div class="text-center py-12">
+          <i class="fa-solid fa-circle-check text-7xl text-emerald-400"></i>
+          <p class="mt-6 text-2xl font-semibold text-white">Cảm ơn bạn!</p>
+          <p class="text-white/80">Yêu cầu đã được gửi. Chúng tôi sẽ liên hệ trong vòng 2 giờ.</p>
+          <button onclick="location.reload()" class="mt-8 text-sm underline">Gửi lại form</button>
+        </div>
+      `
+      setTimeout(() => {
+        alert('✅ Đã gửi thành công! (Đây là demo – trong thực tế bạn cần kết nối backend hoặc Firebase)')
+      }, 800)
+    }
+
+    // Run on load
+    window.onload = () => {
+      animateStats()
+      console.log('%c✅ Trang K&K Studio redesign hoàn tất!', 'color:#00D4FF; font-size:18px; font-weight:bold')
+    }
+  </script>
+</body>
+</html>
